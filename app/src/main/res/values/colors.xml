@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="stream_background">#10141C</color>
+    <color name="stream_surface">#1B2230</color>
+    <color name="stream_text">#F4F6FA</color>
+    <color name="stream_muted">#AAB4C3</color>
+    <color name="stream_accent">#83D6C2</color>
+</resources>
