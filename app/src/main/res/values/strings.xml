@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StreamLite</string>
+    <string name="home_title">StreamLite</string>
+    <string name="home_subtitle">Mídia na TV. Sem espelhar a tela.</string>
+    <string name="home_status_title">Fundação do projeto</string>
+    <string name="home_status_body">A interface inicial está pronta. A descoberta da TV, o servidor de mídia e a reprodução serão implementados nas próximas etapas.</string>
+    <string name="feature_direct_play_title">Direct Play</string>
+    <string name="feature_direct_play_body">Enviar o arquivo sem recodificar quando a TV for compatível.</string>
+    <string name="feature_buffer_title">Buffer adaptativo</string>
+    <string name="feature_buffer_body">Usar pouca RAM e recorrer ao disco apenas dentro de limites seguros.</string>
+    <string name="feature_transcode_title">Transcode opcional</string>
+    <string name="feature_transcode_body">Converter em tempo real por hardware somente quando necessário.</string>
+    <string name="home_footer">A tela do celular será o controle. A TV reproduzirá a mídia diretamente.</string>
+</resources>
