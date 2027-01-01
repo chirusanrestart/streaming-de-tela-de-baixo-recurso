@@ -31,21 +31,21 @@ class BufferPolicyTest {
     }
 
     @Test
-    fun higherBitrateNeverProducesLongerBufferForSameBudget() {
+    fun higherBitrateProducesShorterBufferForSameByteBudget() {
         val lowBitrate = BufferPolicy.calculate(
-            availableMemoryBytes = 256L * 1024L * 1024L,
-            freeDiskBytes = 512L * 1024L * 1024L,
+            availableMemoryBytes = 16L * 1024L * 1024L,
+            freeDiskBytes = 256L * 1024L * 1024L,
             bitrateBitsPerSecond = 2_000_000L,
             lowRamDevice = false,
         )
         val highBitrate = BufferPolicy.calculate(
-            availableMemoryBytes = 256L * 1024L * 1024L,
-            freeDiskBytes = 512L * 1024L * 1024L,
+            availableMemoryBytes = 16L * 1024L * 1024L,
+            freeDiskBytes = 256L * 1024L * 1024L,
             bitrateBitsPerSecond = 8_000_000L,
             lowRamDevice = false,
         )
 
-        assertTrue(highBitrate.targetDurationMs <= lowBitrate.targetDurationMs)
+        assertTrue(highBitrate.targetDurationMs < lowBitrate.targetDurationMs)
         assertTrue(lowBitrate.targetDurationMs <= 8_000L)
     }
 }
