@@ -29,92 +29,61 @@
             android:textSize="17sp" />
 
         <TextView
+            android:id="@+id/server_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="28dp"
             android:background="@color/stream_surface"
-            android:padding="18dp"
-            android:text="@string/home_status_title"
-            android:textColor="@color/stream_accent"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/stream_surface"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingBottom="18dp"
-            android:text="@string/home_status_body"
+            android:padding="16dp"
             android:textColor="@color/stream_text"
             android:textSize="15sp" />
 
         <TextView
+            android:id="@+id/server_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="@string/feature_direct_play_title"
-            android:textColor="@color/stream_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:background="@color/stream_surface"
             android:padding="16dp"
-            android:text="@string/feature_direct_play_body"
-            android:textColor="@color/stream_muted"
-            android:textSize="14sp" />
+            android:textColor="@color/stream_accent"
+            android:textIsSelectable="true"
+            android:textSize="16sp" />
 
-        <TextView
+        <Button
+            android:id="@+id/select_video"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="@string/feature_buffer_title"
-            android:textColor="@color/stream_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Selecionar vídeo" />
+
+        <Button
+            android:id="@+id/copy_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="Copiar endereço para a TV" />
+
+        <Button
+            android:id="@+id/stop_server"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Parar transmissão"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:background="@color/stream_surface"
-            android:padding="16dp"
-            android:text="@string/feature_buffer_body"
+            android:layout_marginTop="24dp"
+            android:text="Como testar: conecte celular e TV à mesma rede Wi-Fi, selecione um vídeo e abra o endereço acima no navegador da TV."
             android:textColor="@color/stream_muted"
             android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/feature_transcode_title"
-            android:textColor="@color/stream_text"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:background="@color/stream_surface"
-            android:padding="16dp"
-            android:text="@string/feature_transcode_body"
-            android:textColor="@color/stream_muted"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:gravity="center"
-            android:text="@string/home_footer"
+            android:layout_marginTop="24dp"
+            android:text="Direct Play primeiro • buffer pequeno • transcode opcional"
             android:textColor="@color/stream_muted"
             android:textSize="13sp" />
-
     </LinearLayout>
 </ScrollView>

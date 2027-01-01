@@ -1,10 +1,5 @@
 package org.chiru.streaming.media
 
-/**
- * Chooses the least expensive playback path supported by both ends.
- *
- * This is a pure decision component. It does not probe codecs or perform media work.
- */
 object PlaybackPlanner {
     fun plan(
         format: MediaFormat,
@@ -13,35 +8,21 @@ object PlaybackPlanner {
         hardwareTranscodeAvailable: Boolean,
     ): PlaybackPlan {
         val containerSupported = receiver.containers.supports(format.container)
-        val videoSupported = format.videoCodec?.let(receiver.videoCodecs::supports) ?: true
-        val audioSupported = format.audioCodec?.let(receiver.audioCodecs::supports) ?: true
+        val videoSupported = format.videoCodec?.let { receiver.videoCodecs.supports(it) } ?: true
+        val audioSupported = format.audioCodec?.let { receiver.audioCodecs.supports(it) } ?: true
         val codecsSupported = videoSupported && audioSupported
 
         return when {
-            containerSupported && codecsSupported -> PlaybackPlan(
-                PlaybackMode.DIRECT_PLAY,
-                "O receptor aceita o contêiner e todos os codecs presentes.",
-            )
-
-            codecsSupported -> PlaybackPlan(
-                PlaybackMode.REMUX,
-                "Os codecs são compatíveis; somente o contêiner precisa ser reorganizado.",
-            )
-
-            hardwareTranscodeEnabled && hardwareTranscodeAvailable -> PlaybackPlan(
-                PlaybackMode.HARDWARE_TRANSCODE,
-                "Há incompatibilidade de codec e a conversão por hardware foi habilitada.",
-            )
-
-            else -> PlaybackPlan(
-                PlaybackMode.UNSUPPORTED,
-                "Não há caminho compatível sem transcode por hardware habilitado e disponível.",
-            )
+            containerSupported && codecsSupported -> PlaybackPlan(PlaybackMode.DIRECT_PLAY, "Contêiner e codecs compatíveis.")
+            codecsSupported -> PlaybackPlan(PlaybackMode.REMUX, "Codecs compatíveis; somente o contêiner precisa mudar.")
+            hardwareTranscodeEnabled && hardwareTranscodeAvailable ->
+                PlaybackPlan(PlaybackMode.HARDWARE_TRANSCODE, "Transcode por hardware habilitado e disponível.")
+            else -> PlaybackPlan(PlaybackMode.UNSUPPORTED, "Não há caminho compatível sem transcode.")
         }
     }
 
     private fun Set<String>.supports(value: String): Boolean {
-        val normalizedValue = value.trim().lowercase()
-        return any { it.trim().lowercase() == normalizedValue }
+        val normalized = value.trim().lowercase()
+        return any { it.trim().lowercase() == normalized }
     }
 }
